@@ -11,17 +11,17 @@ My first meeting with a client has no writing in it. Just questions. And my chai
 
 ## 1. What should this open for you a year from now?
 
-Most people plan the message. Very few plan the door it should open, like a board seat or a stage.
+Most people plan the message. Very few plan the door it should open, like a board seat, a portfolio role or a stage.
 
 ## 2. Who exactly is it for?
 
-One woman. Detailed enough that you'd spot her across a wedding hall.
+One real decision-maker. Specific enough that you'd recognise them across a conference room.
 
-## 3. What could only your life have written?
+## 3. What could only your experience have written?
 
-This is where senior Muslim women go silent. The answer is there. It's just been edited down for years so it would fit in.
+This is where senior leaders go silent. The answer is there. It's just been edited down for years so it would fit inside an organisation.
 
-Where your faith meets your field is where your authority lives.
+Where your hard-won judgement meets the problem people actually face is where your authority lives.
 
 ## 4. What will still be working in five years without you pushing it?
 

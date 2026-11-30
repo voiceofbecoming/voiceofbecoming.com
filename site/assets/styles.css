@@ -662,3 +662,33 @@ main:has(.ax-head) h2.display{text-wrap:balance}
 .offer-box{display:grid;gap:14px;justify-items:start}
 .offer-box .offer-price{font-size:clamp(18px,2.4vw,22px)}
 .offer-box p{margin:0}
+
+/* v28: Copy Pack positioning, dedicated Case Studies page, Substack 4 AM, Work With Me offers */
+.nav a{white-space:nowrap}
+.cta-band.cta-solo{grid-template-columns:1fr;text-align:left}
+.cta-band.cta-solo > div{max-width:740px}
+.clients-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding:24px 28px;border-radius:20px;background:rgba(243,233,221,.05);border:1px solid var(--line);margin-top:34px}
+.clients-bar .eyebrow{margin:0;white-space:nowrap}
+.clients-list{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:0;padding:0;list-style:none;font-family:"Bric",system-ui,sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,22px);color:var(--cream);letter-spacing:-.01em}
+.clients-list li{display:inline-flex;align-items:center;gap:18px}
+.clients-list li:not(:last-child)::after{content:"·";color:var(--sand);opacity:.7}
+.guarantee-box{margin-top:22px;padding:20px 24px;border-radius:16px;background:rgba(72,18,22,.48);border:1px solid rgba(234,215,196,.24);color:var(--cream);font-size:17px;line-height:1.55}
+.guarantee-box strong{color:var(--sand)}
+.cs-meta{display:grid;gap:10px;margin:16px 0 18px;padding:14px 16px;border-radius:14px;background:rgba(20,20,20,.38);border:1px solid rgba(243,233,221,.1)}
+.cs-meta p{margin:0;font-size:15px;line-height:1.5;color:var(--cream)}
+.cs-meta strong{color:var(--sand);font-weight:700}
+.ax-who .initial-lg,.initial-lg{width:56px;height:56px;border-radius:50%;background:var(--red);border:1.5px solid rgba(243,233,221,.35);color:var(--cream);display:grid;place-items:center;font-family:"Inst",Georgia,serif;font-style:italic;font-weight:700;font-size:21px;line-height:1;flex:none}
+.about-pillars{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:22px 0 26px}
+.about-pillar{padding:16px 18px;border-radius:14px;background:rgba(20,20,20,.36);border:1px solid rgba(243,233,221,.16);font-weight:800;font-size:16px;color:var(--cream);letter-spacing:-.01em}
+.about-pillar span{display:block;font-family:"Inst",Georgia,serif;font-style:italic;font-weight:400;font-size:15px;color:var(--sand);margin-bottom:4px}
+.sub-card{margin-top:24px;padding:clamp(22px,3vw,30px);border-radius:22px;background:rgba(243,233,221,.05);border:1px solid rgba(243,233,221,.16);display:grid;gap:14px;justify-items:start;max-width:540px}
+.sub-card p{margin:0;color:var(--cream);font-size:16px;line-height:1.55}
+.sub-card .small{color:var(--sand);opacity:.9}
+.why-4am{max-width:740px}
+.why-4am p{font-size:clamp(18px,2vw,21px);line-height:1.68;margin:0 0 18px}
+.why-4am .why-pull{font-family:"Inst",Georgia,serif;font-style:italic;font-size:clamp(26px,3.6vw,36px);line-height:1.25;color:var(--sand);margin:26px 0;padding-left:20px;border-left:3px solid var(--sand)}
+.about-block{margin-top:34px;padding-top:28px;border-top:1px solid rgba(243,233,221,.16)}
+.about-block h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.6vw,38px);line-height:1.05;margin:0 0 14px;color:var(--cream)}
+.offer-tag{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(243,233,221,.09);border:1px solid rgba(243,233,221,.18);color:var(--sand);font-weight:700;font-size:14px;margin-bottom:6px}
+.sand .guarantee-box{background:rgba(20,20,20,.34)}
+.proof-card .big{display:block;font-family:"Anton",Impact,sans-serif;font-size:clamp(34px,4.5vw,48px);line-height:1;color:var(--cream);margin:8px 0 12px}
