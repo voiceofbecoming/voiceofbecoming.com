@@ -825,10 +825,12 @@ def main():
         "case-studies/index.html": case_studies(),
         "about.html": about(),
         "newsletter.html": newsletter(),
+        "chapter-two/index.html": open(os.path.join(os.path.dirname(__file__), "content", "chapter-two.html"), encoding="utf-8").read().replace("https://voiceofbecoming.com", SITE_URL),
     }
     os.makedirs(os.path.join(SITE, "authority"), exist_ok=True)
     os.makedirs(os.path.join(SITE, "case-studies"), exist_ok=True)
     os.makedirs(os.path.join(SITE, "letter"), exist_ok=True)
+    os.makedirs(os.path.join(SITE, "chapter-two"), exist_ok=True)
     os.makedirs(os.path.join(SITE, "blog"), exist_ok=True)
     for old in glob.glob(os.path.join(SITE, "blog", "*.html")):
         os.remove(old)
