@@ -40,6 +40,7 @@ def icon(k):
 
 NAV = [
     ("Home", "index.html"),
+    ("Chapter Two", "chapter-two/"),
     ("Work with me", "authority/"),
     ("Case studies", "case-studies/"),
     ("4 AM", "newsletter.html"),
@@ -47,6 +48,7 @@ NAV = [
 ]
 
 FOOT_PAGES = [
+    ("Chapter Two", "chapter-two/"),
     ("4 AM", "newsletter.html"),
     ("Work with me", "authority/"),
     ("Case studies", "case-studies/"),
