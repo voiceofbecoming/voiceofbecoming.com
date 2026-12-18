@@ -12,6 +12,7 @@ const pages = [
   "newsletter.html",
   "blog/four-questions-before-i-write.html",
   "blog/the-articulation-gap.html",
+  "chapter-two/index.html",
 ];
 const redirects = [
   "case-studies.html",
@@ -142,3 +143,66 @@ test("about and 4 AM pages Copy Pack content", () => {
   assert.ok(nl.includes("turn that worried hour into a building hour"));
   assert.ok(!nl.includes("<form"), "newsletter.html should not have a Kit form");
 });
+
+test("chapter two page carries the Founding 50 messaging, dark design and external motion script", () => {
+  const h = read("chapter-two/index.html");
+  const text = visibleText(h);
+  for (const s of [
+    "Chapter Two · Founding 50",
+    "Where what you know becomes what you're",
+    "known for.",
+    "50 founding spots only",
+    "Apply for a founding spot",
+    "See what's inside",
+    "Back to the studio",
+    "Twenty years of judgement.",
+    "People search your name before they ever meet you.",
+    "Built on the four domains",
+    "Executive Presence",
+    "One space for everything",
+    "Story Bank", "Your thinking", "Posts that land", "Carousels and repurposing", "Profile setup", "Your dashboard",
+    "Inside Claude, ",
+    "Fifteen minutes a day",
+    "I can't see them.",
+    "One focus: your visibility",
+    "Everything outside that",
+    "Wherever your career is today,",
+    "Experienced people",
+    "Chiefs of Staff", "Doctors and specialists", "Subject experts",
+    "Fathima",
+    "36K",
+    "LinkedIn followers for a client",
+    "Newsletter members for a Chief of Staff",
+    "SIWAA 2025",
+    "Be one of",
+    "Founding members get Chapter Two at no cost.",
+    "Or DM me CHAPTER on LinkedIn",
+    "fathima@voiceofbecoming.com",
+    "© 2026 The Voice of Becoming Studio · Warangal, India",
+    "Chapter Two runs inside Claude, made by Anthropic. It is built by The Voice of Becoming Studio and is not made or endorsed by Anthropic.",
+  ]) assert.ok(text.includes(s), "chapter two missing: " + s);
+  assert.ok(h.includes('href="#founding-50"') && h.includes('id="founding-50"'));
+  assert.ok(h.includes('href="#inside"') && h.includes('id="inside"'));
+  assert.ok(h.includes("mailto:fathima@voiceofbecoming.com?subject=Chapter%20Two%20Founding%2050"));
+  assert.ok(h.includes("https://www.linkedin.com/in/fathimasamreen/"));
+  assert.ok(/assets\/styles\.css\?v=b15e0d9e/.test(h), "shared site stylesheet kept");
+  assert.ok(/<script[^>]+src="\.\.\/assets\/chapter-two\.js\?v=[0-9a-f]+"[^>]*defer/.test(h), "external chapter two script");
+  assert.ok(!/52-Week|15 Min a Week|Join the waitlist|substack\.com\/embed/i.test(h), "old Chapter Two copy still present");
+  assert.ok(/<meta property="og:title" content="Chapter Two · Where what you know/.test(h));
+  const js = read("assets/chapter-two.js");
+  assert.ok(js.includes("IntersectionObserver") && js.includes("prefers-reduced-motion"));
+  const css = read("assets/chapter-two.css");
+  assert.ok(css.includes("prefers-reduced-motion"));
+  assert.ok(!/background:\s*(#fff\b|#ffffff|white)/i.test(css), "no light panels");  // v4.1: hero portrait, uncluttered callouts, Articulation Workbook bonus
+  assert.ok(/<img[^>]+src="\.\.\/assets\/img\/c2-hero-fathima\.webp"[^>]+width="1856" height="2304"[^>]+fetchpriority="high"/.test(h), "hero portrait of Fathima");
+  assert.ok(fs.existsSync(path.join(SITE, "assets/img/c2-hero-fathima.webp")), "hero portrait file exists");
+  for (const img of ["c2-screen-today", "c2-screen-create", "c2-screen-wins", "c2-screen-authority", "c2-screen-me"]) {
+    assert.ok(fs.existsSync(path.join(SITE, "assets/img/" + img + ".webp")), img + " exists");
+    assert.ok(h.includes("assets/img/" + img + ".webp"), img + " used");
+  }
+  assert.ok(!/class="c2-shot">(?:(?!<\/div>)[\s\S])*c2-calls/.test(h), "callouts never sit over a screenshot");
+  assert.ok(text.includes("Included free when you apply for Founding 50") && text.includes("Articulation") && text.includes("Every Founding 50 applicant receives my Articulation Workbook free"), "workbook bonus");
+  assert.ok(!/id="founding-50"[\s\S]*workbook\.webp/.test(h), "bonus does not reuse the old workbook cover");
+  assert.ok(!/\u2014/.test(text), "no em-dashes on chapter two");
+});
+
